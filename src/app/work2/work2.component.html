@@ -1,0 +1,47 @@
+<div class="container">
+    <table class="table">
+        <thead>
+          <tr class="table-primary">
+            <th>วันที่</th>
+            <th>สี</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of daylist">
+            <td>{{ d.day }}</td>
+            <td>{{ d.col }}</td>
+          </tr>
+        </tbody>
+        <tfoot></tfoot>
+      </table>
+
+      <nz-table #jakkarinTable [nzData]="daylist" nzBordered nzSize="middle">
+        <thead>
+          <tr>
+            <th>วันที่</th>
+            <th>สี</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of jakkarinTable.data">
+            <td>{{ data.day }}</td>
+            <td>{{ data.col }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+
+      <nz-table #jkTable [nzData]="dataList" nzBordered [nzPageSize]="15">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>TITLE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of jkTable.data">
+            <td>{{ data.id }}</td>
+            <td>{{ data.title }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+</div>

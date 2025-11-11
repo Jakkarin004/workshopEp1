@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container">
+      <H1>ExampleAngular</H1>
+      <p>AngularJs Controllers</p>
+
+      <p>{{ properties.title }}</p>
+      <p>{{ properties.subject }}</p>
+
+      <div class="row mb-2">
+        <div class="col-md-2">
+          <label for="">First name:</label>
+        </div>
+        <div class="col-md-3">
+          <input type="text" [(ngModel)]="firstname" />
+        </div>
+      </div>
+      <br />
+
+      <div class="row mb-2">
+        <div class="col-md-2">
+          <label for="">Last name:</label>
+        </div>
+        <div class="col-md-3">
+          <input type="text" [(ngModel)]="lastname" />
+        </div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-2">
+          <label for="">Time Zone:</label>
+        </div>
+        <div class="col-md-3">
+          <input
+            [(bsValue)]="date1"
+            type="text"
+            placeholder="DD/MM/YYYY"
+            class="form-control"
+            bsDatepicker
+          />
+        </div>
+      </div>
+      <p>{{ date1 }}</p>
+      <button type="button" class="btn btn-primary mr-3" (click)="onClickSuccessBtn('Hiii')">บันทึก</button>
+
+      <!-- ตรวจสอบเงื่อนไขการแสดงผลของทั้ง 2  -->
+      <div class="row col-md-12 mt-3" *ngIf="firstname != '' && lastname != ''">
+        <p>Hello : {{ firstname + " " + lastname }}</p>
+      </div>
+
+      <!-- <input [formControl]="value1" />
+
+      <form [formGroup]="myFormGroup">
+        <input formControlName="value1" />
+        <input formControlName="value2" />
+      </form>
+
+      <ul>
+        <li *ngFor="let n of number">{{ n }}</li>
+      </ul> -->
+      <ul>
+        <li *ngFor="let n of number">{{ n }}</li>
+      </ul>
+
+      <!-- Button trigger modal -->
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="openModal()"
+      >
+        Modal Button
+      </button>
+
+      <!-- Modal -->
+      <div
+        bsModal
+        #jakkarin="bs-modal"
+        class="modal fade"
+      >
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+              <button
+                type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close"
+                (click)="closeModal()"
+              >
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">...</div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-dismiss="modal"
+                (click)="closeModal()"
+              >
+                Close
+              </button>
+              <button type="button" class="btn btn-primary">
+                Save changes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+    <app-work2></app-work2>
+  </body>
+</html>
